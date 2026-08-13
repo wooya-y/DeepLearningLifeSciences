@@ -1,0 +1,17 @@
+# deepchemio/deepchem:2.4.0 이미지에 들어있지 않은 패키지만 적는다.
+#
+# deepchem, rdkit, tensorflow, numpy, pandas, scikit-learn, matplotlib, joblib은
+# 이미 이미지에 포함되어 있으므로 여기 적지 않는다.
+# pip로 다시 설치하면 이미지가 맞춰 둔 버전 조합이 깨질 수 있다.
+#
+# 베이스 이미지의 conda 환경은 Python 3.6이다. 버전을 비워 두면 pip가
+# 3.6용 wheel이 없는 최신 버전을 골라 소스 빌드로 넘어가므로(opencv는 이렇게
+# 36분 만에 실패했다), 3.6용 wheel이 있는 마지막 버전으로 고정한다.
+
+seaborn==0.11.2                  # 통계 그래프
+opencv-python-headless==4.5.5.64 # cv2 - Chapter07 세포 이미지 처리
+                                 # 컨테이너에는 GUI가 없으므로 headless 사용.
+                                 # cv2.imshow는 못 쓰고 matplotlib으로 그린다.
+jupyterlab==3.2.9                # 저장소의 .ipynb 실행용
+nglview                          # 분자 3D 뷰어 (Jupyter widget)
+                                 # sdist로 받아지지만 순수 파이썬이라 설치는 빠르다.
